@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nudge · A little help with math</title>
+<meta name="description" content="Work through algebra, fractions and geometry with Pip the fox. Pick a move, watch the diagram change and finish the math yourself.">
+<meta property="og:title" content="Nudge · A little help with math">
+<meta property="og:description" content="Three bite-sized math puzzles. Pip offers hints and leaves the last step to you.">
+<meta property="og:image" content="preview.png">
+<meta property="og:image:alt" content="Pip and a picture of three equal groups plus four in the algebra lesson">
+<meta name="theme-color" content="#faf9f4">
+<link rel="stylesheet" href="style.css">
+<script defer src="lesson.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="fox" viewBox="0 0 110 100">
+<g stroke="#212d32" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#ff894a" d="M12 57Q7 31 14 8Q26 10 41 25Q56 21 68 25Q81 11 97 7Q104 28 98 56L106 65Q98 82 65 90Q55 95 45 90Q13 83 4 65Z"/>
+<path fill="#542f32" d="M18 20L20 45L32 32ZM91 19L78 32L90 43Z"/>
+<path fill="#fff4d9" stroke="none" d="M7 65Q30 53 55 74Q80 53 103 65Q92 81 56 91Q18 82 7 65"/>
+<path fill="#222d32" d="M49 67Q55 64 61 67Q55 78 49 67Z"/>
+<path fill="none" d="M55 72Q51 81 45 75M55 72Q59 81 65 75"/>
+<path stroke-width="6" d="M35 50v6M75 50v6"/>
+<path stroke="#e96b45" d="M21 61h7M82 61h7"/>
+</g></symbol>
+<symbol id="bulb" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M9 17c0-5-4-4-4-9a7 7 0 1 1 14 0c0 5-4 4-4 9ZM10 21h4"/></g></symbol>
+</svg>
+<header>
+<div class="brand"><svg aria-hidden="true"><use href="#fox"/></svg>Nudge</div>
+<nav aria-label="Lesson"></nav>
+<span id="tally"></span>
+</header>
+<main>
+<div class="heading"><div><span class="eyebrow" id="category"></span><h1></h1></div>
+<button id="reset"><span aria-hidden="true">↺</span> Restart</button></div>
+<div class="desk">
+<section class="paper" aria-label="Math sketch">
+<div class="tape"></div>
+<div class="stamp">Your sketch</div>
+<div id="math"></div>
+<div id="picture"></div>
+<div id="caption"></div>
+</section>
+<section class="chat" aria-label="Practice with Pip">
+<div class="top"><svg aria-hidden="true"><use href="#fox"/></svg><div><strong>Pip</strong><small>Math guide</small></div><div id="steps"></div></div>
+<div id="history" role="log" aria-label="Conversation" tabindex="0"></div>
+<div id="controls"></div>
+</section>
+</div>
+<footer><span>Fabroq &nbsp; • &nbsp; Guided practice &nbsp; • &nbsp; Works offline</span><a href="demo.webm">Watch the demo ↗</a></footer>
+</main>
+</body></html>
