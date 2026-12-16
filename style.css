@@ -71,3 +71,18 @@ p{font-size:16px;line-height:1.32;padding:10px 12px}
 footer,footer a{font-size:12px}footer{gap:12px;flex-wrap:wrap}
 }
 @media(max-width:380px){h1{font-size:26px}.eyebrow{font-size:10px}}
+
+/* Show the complete pair of moves with the drawing, even on short phones. */
+#controls:has(.move){grid-template-columns:repeat(2,minmax(0,1fr))}
+#hint{grid-column:1/-1}
+.move{justify-content:center;text-align:center;gap:4px;padding:10px}
+.move span{display:none}
+.move:before{content:"";width:9px;height:9px;border:2px solid currentColor;border-radius:50%;flex:none;margin-right:4px}
+@media(max-width:800px){.move{font-size:15px;line-height:1.22;padding:8px 4px}.move:before{display:none}.chat{gap:6px}#history{max-height:105px}}
+@media(max-width:800px) and (max-height:700px){
+ header{padding:4px 4%;gap:4px}.brand svg{width:30px;height:30px}.brand{font-size:24px}
+ main{margin-top:3px}.desk{gap:7px;margin-top:10px}.eyebrow,.top small{display:none}
+ .paper{padding:8px}#math{font-size:26px}#picture svg{height:78px}#caption{font-size:13px}
+ .chat{padding:5px 9px;gap:3px}#history{max-height:75px}p{padding:5px 8px;font-size:14px;max-width:100%}
+ .top svg{width:31px;height:30px}.move{padding:3px;font-size:14px}#controls{gap:4px}
+}

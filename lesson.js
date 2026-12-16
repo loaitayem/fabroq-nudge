@@ -1,16 +1,16 @@
 const $ = s => document.querySelector(s)
 const lessons = [
   {
-    name:'Algebra', title:'Find the missing x', answer:5,
+    name:'Algebra', title:'Inside one box', answer:5,
     math:['3𝑥 + 4 = 19','3𝑥 = 15','3𝑥 = 15'],
-    notes:['Three mystery boxes and four loose dots make 19 in all.','The four loose dots are gone. The boxes still match.','Split 15 equally among the three boxes.'],
+    notes:['19 dots. Four are loose. How many are in each identical box?','The four loose dots are gone. The boxes still match.','Split 15 equally among the three boxes.'],
     questions:[
-      'Hi, I’m Pip! Let’s get the boxes on their own. How can we undo the extra four dots and keep both sides equal?',
+      'I’ll take away the four loose dots. What keeps the equation balanced?',
       'Exactly. Subtracting four from both sides leaves 15. What gives us the amount in just one box?',
       'Right. Each box gets an equal share. How many dots go in one box?'],
-    choices:[['Subtract 4 from both sides','Subtract 4 from the left only'],['Subtract 3 from 15','Divide 15 by 3']],
+    choices:[['−4 on both sides','−4 on the left only'],['Subtract 3 from 15','Divide 15 by 3']],
     right:[0,1],
-    retry:['If only the left changes, the two sides stop matching. What change can you make to both sides?', 'Three is the number of groups. Taking three dots away won’t split them into equal shares.','Check your guess by tripling it and adding four. Do you get 19?'],
+    retry:['The left lost four dots. The right still has 19. Try the same move on both sides.', 'Three is the number of groups. Taking three dots away won’t split them into equal shares.','Check your guess by tripling it and adding four. Do you get 19?'],
     hints:['Picture a balance. If four dots leave one side, the same number must leave the other.', 'Deal the dots to three boxes, one at a time. Which operation shares a total equally?', 'Count up in threes until you reach 15. How many jumps did you make?'],
     end:'You got it! Three equal groups and four extra dots make 19. You kept both sides balanced.'
   },
@@ -61,6 +61,15 @@ function sketch(){
   }else{
     art='<rect x="72" y="32" width="246" height="115" rx="4" fill="#b2e8bd"/><path d="M72 32v115M318 32v115" stroke="#ce5729" stroke-width="7" stroke-dasharray="8 9"/>'+label(195,24,'8 m')+label(195,174,'8 m')+label(49,99,'?')+label(340,99,'?')+label(195,98,'Garden',25)
   }
+  if(index===0&&step===3){
+    for(let i=0;i<3;i++){
+      const x=68+i*96
+      art+='<rect x="'+(x+5)+'" y="56" width="59" height="56" fill="#fff8df"/>'
+      for(const [dx,dy] of [[19,69],[49,69],[34,84],[19,99],[49,99]])art+='<circle cx="'+(x+dx)+'" cy="'+dy+'" r="6" fill="#ff8953"/>'
+    }
+    $('#math').textContent='3 × 5 + 4 = 19'
+    $('#caption').textContent='Five dots per box. Add the four loose dots to get 19.'
+  }
   $('#picture').innerHTML='<svg aria-hidden="true" viewBox="0 0 390 184" stroke="#213738" stroke-width="2.8" stroke-linejoin="round">'+art+'</svg>'
 }
 function say(text,cls=''){
@@ -75,8 +84,18 @@ function reply(choice){
   const l=lessons[index]
   const final=step===2
   say(final?choice:l.choices[step][choice],'me')
+  if(index===0 && step===0)sketch()
   const ok=final?Number(choice)===l.answer:choice===l.right[step]
-  if(!ok){say(l.retry[step]);return}
+  if(!ok){
+    if(index===0 && step===0){
+      $('#picture svg > text:last-of-type').textContent='15 dots left'
+      $('#picture svg').insertAdjacentHTML('beforeend','<path d="M301 46l71 71M372 46l-71 71" stroke="#982e0c" stroke-width="6" stroke-linecap="round"/>')
+      $('#caption').textContent='Left only? Now 15 dots face 19. Try again.'
+      $('#math').textContent='19 − 4 ≠ 19'
+    }
+    say(l.retry[step])
+    return
+  }
   step++
   if(step===3)done.add(index)
   draw()
