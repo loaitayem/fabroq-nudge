@@ -13,3 +13,5 @@ I made three puzzles for the moment when I can see the problem but can’t see m
 Try a wrong move, ask for a hint and try again. The drawings change as you work. Progress lasts until the page reloads or you choose to practice again.
 
 To play offline, download this repository as a ZIP, unzip it and open `index.html` in your browser. Keep the files together. The lessons use preset hints and run locally.
+
+© 2026 FABROQ LLC. All rights reserved. [Terms of use](https://loaitayem.github.io/fabroq-free-tools/terms/)
